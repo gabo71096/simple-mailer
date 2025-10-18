@@ -25,7 +25,7 @@ export default function Tiptap({ onChange }) {
     // Don't render immediately on the server to avoid SSR issues
     immediatelyRender: false,
     onUpdate({ editor }) {
-      onChange(editor.getText());
+      onChange(editor.getHTML());
     },
   });
 
