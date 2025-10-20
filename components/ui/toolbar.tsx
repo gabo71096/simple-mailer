@@ -35,7 +35,7 @@ export default function Toolbar({ editor }) {
     setAlignment(align);
   };
   return (
-    <div className="flex items-center gap-1 border rounded-sm p-1 mb-1">
+    <div className="flex items-center gap-1 border rounded-sm p-1 mb-1 overflow-auto">
       {/* Text formatting */}
       <div className="flex items-center gap-1">
         <Toggle
