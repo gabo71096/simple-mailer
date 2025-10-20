@@ -6,7 +6,7 @@ import { TableKit } from "@tiptap/extension-table";
 import { TextAlign } from "@tiptap/extension-text-align";
 import Toolbar from "./ui/toolbar";
 
-export default function Tiptap({ onChange }) {
+export default function Tiptap({ onChange, form }) {
   const editor = useEditor({
     editorProps: {
       attributes: {
@@ -21,7 +21,7 @@ export default function Tiptap({ onChange }) {
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       TableKit.configure({ table: { HTMLAttributes: { class: "w-full" } } }),
     ],
-    content: "Hi",
+    content: form.getValues("body"),
     // Don't render immediately on the server to avoid SSR issues
     immediatelyRender: false,
     onUpdate({ editor }) {

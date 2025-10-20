@@ -55,7 +55,7 @@ export default function Email({ form }) {
           <FormItem>
             <FormLabel>Body</FormLabel>
             <FormControl>
-              <Tiptap onChange={field.onChange} />
+              <Tiptap onChange={field.onChange} form={form} />
             </FormControl>
             <FormDescription>Your actual message.</FormDescription>
             <FormMessage />
