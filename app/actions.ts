@@ -1,0 +1,78 @@
+"use server";
+
+import nodemailer from "nodemailer";
+import { z } from "zod";
+import { formSchema } from "@/lib/schemas";
+
+export async function sendEmail(formData: FormData) {
+  try {
+    // Parse and validate the request body
+    const validatedData = formSchema.parse({
+      username: formData.get("username"),
+      password: formData.get("password"),
+      recipients: formData.get("recipients"),
+      subject: formData.get("subject"),
+      body: formData.get("body"),
+    });
+
+    const { username, password, recipients, subject, body } = validatedData;
+
+    // Create nodemailer transporter
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com", // Gmail SMTP server
+      port: 587,
+      secure: false, // true for 465, false for other ports
+      auth: {
+        user: username,
+        pass: password, // This should be an app password for Gmail
+      },
+    });
+
+    // Verify connection configuration
+    await transporter.verify();
+
+    // Email options
+    const mailOptions = {
+      from: username,
+      to: recipients, // Convert array to comma-separated string
+      subject: subject,
+      html: body, // Assuming body contains HTML content
+      text: body.replace(/<[^>]*>/g, ""), // Strip HTML tags for text version
+    };
+
+    // Send email
+    const info = await transporter.sendMail(mailOptions);
+
+    return {
+      success: true,
+      message: "Email sent successfully",
+      messageId: info.messageId,
+    };
+  } catch (error) {
+    console.error("Email sending error:", error);
+
+    // Handle validation errors
+    if (error instanceof z.ZodError) {
+      return {
+        success: false,
+        message: "Validation error",
+        errors: error.message,
+      };
+    }
+
+    // Handle nodemailer errors
+    if (error instanceof Error) {
+      return {
+        success: false,
+        message: "Failed to send email",
+        error: error.message,
+      };
+    }
+
+    // Handle unknown errors
+    return {
+      success: false,
+      message: "An unexpected error occurred",
+    };
+  }
+}

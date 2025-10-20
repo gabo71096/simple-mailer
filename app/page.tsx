@@ -1,24 +1,17 @@
 "use client";
 
-import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import z from "zod";
-import SMTP from "@/components/smtp";
-import { Form } from "@/components/ui/form";
-import { Button } from "@/components/ui/button";
-import Email from "@/components/email";
 import { useForm } from "react-hook-form";
-
-const formSchema = z.object({
-  username: z.email(),
-  password: z.string().min(16, "That doesn't look like an app password"),
-  recipients: z
-    .array(z.email())
-    .min(1, "You have to input at least 1 recipient"),
-  subject: z.string().min(1, "Subject can't be empty"),
-  body: z.string().min(1, "Body can't be empty"),
-});
+import type z from "zod";
+import Email from "@/components/email";
+import FormErrors from "@/components/form-errors";
+import SMTP from "@/components/smtp";
+import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
+import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
+import { sendEmail } from "./actions";
+import { formSchema } from "@/lib/schemas";
 
 export default function Home() {
   const [step, setStep] = useState(0);
@@ -35,7 +28,13 @@ export default function Home() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const formData = new FormData();
+    formData.append("username", values.username);
+    formData.append("password", values.password);
+    formData.append("recipients", values.recipients.join(","));
+    formData.append("subject", values.subject);
+    formData.append("body", values.body);
+    sendEmail(formData);
   }
 
   return (
@@ -43,8 +42,17 @@ export default function Home() {
       <BackgroundGradient className="rounded-[22px] w-xs md:w-md p-4 md:p-6 bg-white dark:bg-zinc-900">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            {step === 0 && <SMTP form={form} />}
-            {step === 1 && <Email form={form} />}
+            <div className={`${step === 0 ? "block" : "hidden"} space-y-8`}>
+              <SMTP form={form} />
+            </div>
+            <div className={`${step === 1 ? "block" : "hidden"} space-y-8`}>
+              <Email form={form} />
+            </div>
+
+            {/* Errors */}
+            {form.formState.errors && (
+              <FormErrors errors={form.formState.errors} />
+            )}
 
             {/* Navigation buttons */}
             <div className="flex justify-between">
