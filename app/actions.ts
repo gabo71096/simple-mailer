@@ -10,18 +10,21 @@ export async function sendEmail(formData: FormData) {
     const validatedData = formSchema.parse({
       username: formData.get("username"),
       password: formData.get("password"),
-      recipients: formData.get("recipients"),
+      host: formData.get("host"),
+      port: formData.get("port"),
+      recipients: String(formData.get("recipients")).split(","),
       subject: formData.get("subject"),
       body: formData.get("body"),
     });
 
-    const { username, password, recipients, subject, body } = validatedData;
+    const { username, password, host, port, recipients, subject, body } =
+      validatedData;
 
     // Create nodemailer transporter
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com", // Gmail SMTP server
-      port: 587,
-      secure: false, // true for 465, false for other ports
+      host: host, // Gmail SMTP server
+      port: port,
+      secure: port === "465", // true for 465, false for other ports
       auth: {
         user: username,
         pass: password, // This should be an app password for Gmail
@@ -34,7 +37,7 @@ export async function sendEmail(formData: FormData) {
     // Email options
     const mailOptions = {
       from: username,
-      to: recipients, // Convert array to comma-separated string
+      to: recipients.join(","), // Convert array to comma-separated string
       subject: subject,
       html: body, // Assuming body contains HTML content
       text: body.replace(/<[^>]*>/g, ""), // Strip HTML tags for text version

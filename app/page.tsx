@@ -33,6 +33,8 @@ export default function Home() {
     const formData = new FormData();
     formData.append("username", values.username);
     formData.append("password", values.password);
+    formData.append("host", values.host);
+    formData.append("port", values.port);
     formData.append("recipients", values.recipients.join(","));
     formData.append("subject", values.subject);
     formData.append("body", values.body);

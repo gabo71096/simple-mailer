@@ -60,16 +60,34 @@ export default function SMTP({ form }) {
           </FormItem>
         )}
       />
-      <div className="flex gap-2 overflow-auto">
-        <Button data-type="gmail" onClick={handleTemplate} type="button" variant={"secondary"}>
-          Gmail
-        </Button>
-        <Button data-type="outlook" onClick={handleTemplate} type="button" variant={"secondary"}>
-          Outlook
-        </Button>
-        <Button data-type="office365" onClick={handleTemplate} type="button" variant={"secondary"}>
-          Office 365
-        </Button>
+      <div>
+        <FormLabel className="mb-2">SMTP Config Template</FormLabel>
+        <div className="flex gap-2 overflow-auto">
+          <Button
+            data-type="gmail"
+            onClick={handleTemplate}
+            type="button"
+            variant={"secondary"}
+          >
+            Gmail
+          </Button>
+          <Button
+            data-type="outlook"
+            onClick={handleTemplate}
+            type="button"
+            variant={"secondary"}
+          >
+            Outlook
+          </Button>
+          <Button
+            data-type="office365"
+            onClick={handleTemplate}
+            type="button"
+            variant={"secondary"}
+          >
+            Office 365
+          </Button>
+        </div>
       </div>
       <FormField
         control={form.control}
