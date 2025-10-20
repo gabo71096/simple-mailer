@@ -21,6 +21,8 @@ export default function Home() {
     defaultValues: {
       username: "",
       password: "",
+      host: "",
+      port: "",
       recipients: [],
       subject: "",
       body: "",
