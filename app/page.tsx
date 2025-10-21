@@ -12,6 +12,7 @@ import { Form } from "@/components/ui/form";
 import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
 import { sendEmail } from "./actions";
 import { formSchema } from "@/lib/schemas";
+import ButtonLoading from "@/components/ui/loading-button";
 
 export default function Home() {
   const [step, setStep] = useState(0);
@@ -75,7 +76,11 @@ export default function Home() {
                 </Button>
               )}
               {step === 1 ? (
-                <Button type="submit">Submit</Button>
+                form.formState.isSubmitting ? (
+                  <ButtonLoading />
+                ) : (
+                  <Button type="submit">Submit</Button>
+                )
               ) : (
                 <Button
                   onClick={(e) => {
