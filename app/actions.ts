@@ -3,6 +3,7 @@
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { formSchema } from "@/lib/schemas";
+import sanitize from "sanitize-html";
 
 export async function sendEmail(formData: FormData) {
   try {
@@ -39,8 +40,10 @@ export async function sendEmail(formData: FormData) {
       from: username,
       to: recipients.join(","), // Convert array to comma-separated string
       subject: subject,
-      html: body, // Assuming body contains HTML content
-      text: body.replace(/<[^>]*>/g, ""), // Strip HTML tags for text version
+      html: sanitize(body, {
+        allowedTags: sanitize.defaults.allowedTags.concat(["img"]),
+      }), // Assuming body contains HTML content
+      text: sanitize(body, { allowedTags: [] }), // Strip HTML tags for text version
     };
 
     // Send email
