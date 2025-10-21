@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
   title: "Send emails!",
@@ -15,6 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={"antialiased min-h-screen container mx-auto py-16"}>
         {children}
+        <Toaster />
       </body>
     </html>
   );

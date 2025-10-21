@@ -1,11 +1,19 @@
 "use server";
 
 import nodemailer from "nodemailer";
+import sanitize from "sanitize-html";
 import { z } from "zod";
 import { formSchema } from "@/lib/schemas";
-import sanitize from "sanitize-html";
 
-export async function sendEmail(formData: FormData) {
+export interface EmailResult {
+  success: boolean;
+  message: string;
+  messageId: string | null;
+  error: string | null;
+  errors: string | null;
+}
+
+export async function sendEmail(formData: FormData): Promise<EmailResult> {
   try {
     // Parse and validate the request body
     const validatedData = formSchema.parse({
@@ -53,6 +61,8 @@ export async function sendEmail(formData: FormData) {
       success: true,
       message: "Email sent successfully",
       messageId: info.messageId,
+      error: null,
+      errors: null,
     };
   } catch (error) {
     console.error("Email sending error:", error);
@@ -62,6 +72,8 @@ export async function sendEmail(formData: FormData) {
       return {
         success: false,
         message: "Validation error",
+        messageId: null,
+        error: null,
         errors: error.message,
       };
     }
@@ -71,7 +83,9 @@ export async function sendEmail(formData: FormData) {
       return {
         success: false,
         message: "Failed to send email",
+        messageId: null,
         error: error.message,
+        errors: null,
       };
     }
 
@@ -79,6 +93,9 @@ export async function sendEmail(formData: FormData) {
     return {
       success: false,
       message: "An unexpected error occurred",
+      messageId: null,
+      error: null,
+      errors: null,
     };
   }
 }

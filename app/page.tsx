@@ -12,6 +12,7 @@ import { Form } from "@/components/ui/form";
 import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
 import { sendEmail } from "./actions";
 import { formSchema } from "@/lib/schemas";
+import { toast } from "sonner";
 import ButtonLoading from "@/components/ui/loading-button";
 
 export default function Home() {
@@ -30,7 +31,7 @@ export default function Home() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     const formData = new FormData();
     formData.append("username", values.username);
     formData.append("password", values.password);
@@ -39,7 +40,9 @@ export default function Home() {
     formData.append("recipients", values.recipients.join(","));
     formData.append("subject", values.subject);
     formData.append("body", values.body);
-    sendEmail(formData);
+    const response = await sendEmail(formData);
+
+    toast[response.success ? "success" : "error"](response.message);
   }
 
   return (
