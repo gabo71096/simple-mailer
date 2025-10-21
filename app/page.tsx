@@ -3,17 +3,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import type z from "zod";
 import Email from "@/components/email";
 import FormErrors from "@/components/form-errors";
 import SMTP from "@/components/smtp";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
-import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
-import { sendEmail } from "./actions";
-import { formSchema } from "@/lib/schemas";
-import { toast } from "sonner";
 import ButtonLoading from "@/components/ui/loading-button";
+import { BackgroundGradient } from "@/components/ui/shadcn-io/background-gradient";
+import { formSchema } from "@/lib/schemas";
+import { type EmailResult, sendEmail } from "./actions";
 
 export default function Home() {
   const [step, setStep] = useState(0);
@@ -40,9 +40,16 @@ export default function Home() {
     formData.append("recipients", values.recipients.join(","));
     formData.append("subject", values.subject);
     formData.append("body", values.body);
-    const response = await sendEmail(formData);
 
-    toast[response.success ? "success" : "error"](response.message);
+    const emailPromise = sendEmail(formData);
+
+    toast.promise(emailPromise, {
+      loading: "Sending email...",
+      success: (response: EmailResult) => response.message,
+      error: (response: EmailResult) => response.message,
+    });
+
+    await emailPromise;
   }
 
   return (

@@ -6,14 +6,10 @@ import { z } from "zod";
 import { formSchema } from "@/lib/schemas";
 
 export interface EmailResult {
-  success: boolean;
   message: string;
-  messageId: string | null;
-  error: string | null;
-  errors: string | null;
 }
 
-export async function sendEmail(formData: FormData): Promise<EmailResult> {
+export async function sendEmail(formData: FormData) {
   try {
     // Parse and validate the request body
     const validatedData = formSchema.parse({
@@ -55,47 +51,23 @@ export async function sendEmail(formData: FormData): Promise<EmailResult> {
     };
 
     // Send email
-    const info = await transporter.sendMail(mailOptions);
+    await transporter.sendMail(mailOptions);
 
-    return {
-      success: true,
-      message: "Email sent successfully",
-      messageId: info.messageId,
-      error: null,
-      errors: null,
-    };
+    return { message: "Email sent successfully" };
   } catch (error) {
     console.error("Email sending error:", error);
 
     // Handle validation errors
     if (error instanceof z.ZodError) {
-      return {
-        success: false,
-        message: "Validation error",
-        messageId: null,
-        error: null,
-        errors: error.message,
-      };
+      throw new Error("Validation Error");
     }
 
     // Handle nodemailer errors
     if (error instanceof Error) {
-      return {
-        success: false,
-        message: "Failed to send email",
-        messageId: null,
-        error: error.message,
-        errors: null,
-      };
+      throw new Error("Failed to send email");
     }
 
     // Handle unknown errors
-    return {
-      success: false,
-      message: "An unexpected error occurred",
-      messageId: null,
-      error: null,
-      errors: null,
-    };
+    throw new Error("An unexpected error occurred");
   }
 }
