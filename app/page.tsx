@@ -53,7 +53,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex items-center justify-center py-8">
       <BackgroundGradient className="rounded-[22px] w-xs md:w-md p-4 md:p-6 bg-white dark:bg-zinc-900">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">

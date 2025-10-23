@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Send emails!",
@@ -14,9 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={"antialiased min-h-screen container mx-auto py-16"}>
+      <body className={"antialiased min-h-screen container mx-auto"}>
         {children}
         <Toaster />
+        <Footer />
       </body>
     </html>
   );
